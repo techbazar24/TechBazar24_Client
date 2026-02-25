@@ -12,7 +12,7 @@ const Footer = () => {
             <div className="w-full flex justify-center -top-7 absolute z-50 ">
                 <button
                     onClick={scrollToTop}
-                    className="bg-gradient-to-b from-[#0077b6] to-[#60c7fe] hover:bg-[#005f8d] text-white text-2xl p-4 rounded-full shadow-lg transition-all duration-300"
+                    className="bg-gradient-to-b from-[#0077b6] to-[#60c7fe] hover:bg-[#005f8d] text-white text-2xl p-2 rounded-full shadow-lg transition-all duration-300"
                     aria-label="Scroll to top"
                 >
                     <FaChevronUp />

@@ -6,7 +6,7 @@ const Info = ({ onNameChange, onNumberChange, onBudgetChange, onDescriptionChang
             <div className='w-full flex gap-x-5'>
                 <div className=''>
                     <div className='flex items-center gap-5'>
-                        <p className='text-xl font-semibold text-gray-600 space-grotesk'>Name *</p>
+                        <p className='text-xl font-semibold text-[#0C9DCA] space-grotesk'>Name *</p>
                     </div>
                     <input
                         type="text"
@@ -19,7 +19,7 @@ const Info = ({ onNameChange, onNumberChange, onBudgetChange, onDescriptionChang
 
                 <div className=''>
                     <div className='flex items-center gap-5'>
-                        <p className='text-xl font-semibold text-gray-600 space-grotesk'>Number *</p>
+                        <p className='text-xl font-semibold text-[#0C9DCA] space-grotesk'>Number *</p>
                     </div>
                     <input
                         type="text"
@@ -32,7 +32,7 @@ const Info = ({ onNameChange, onNumberChange, onBudgetChange, onDescriptionChang
             </div>
             <div className='w-full'>
                 <div className='flex items-center gap-5'>
-                    <p className='text-xl font-semibold text-gray-600 space-grotesk'>Your Estimated Budget * </p>
+                    <p className='text-xl font-semibold text-[#0C9DCA] space-grotesk'>Your Estimated Budget * </p>
                 </div>
                 <select
                     name="budget"
@@ -49,7 +49,7 @@ const Info = ({ onNameChange, onNumberChange, onBudgetChange, onDescriptionChang
             </div>
             <div className='w-full'>
                 <div className='flex items-center gap-5'>
-                    <p className='text-xl font-semibold text-gray-600 space-grotesk'>Short description *</p>
+                    <p className='text-xl font-semibold text-[#0C9DCA] space-grotesk'>Short description *</p>
                 </div>
                 <textarea
                     name="description"

@@ -22,6 +22,16 @@ import RequestSchedule from './Components/Contact Us/RequestSchedule';
 import Machine from './Components/ServiceRoutes/Machine';
 import Digital from './Components/ServiceRoutes/Digital';
 import Creative from './Components/ServiceRoutes/Creative';
+import Products from './Components/Products/Products';
+import LogIn from './Components/LogIn/LogIn';
+import Register from './Components/LogIn/Register';
+import AuthProviders from './Components/Providers/AuthProviders';
+import ExpertieseComponent from './Components/Expertise/ExpertieseComponent';
+import Settings from './Components/Settings/Settings';
+import Estimates from './Components/Admin/Estimates/Estimates';
+import Requests from './Components/Admin/Requests/Requests';
+import AllManagement from './Components/Admin/AllManagement/AllManagement';
+import It from './Components/ServiceRoutes/It';
 
 const router = createBrowserRouter([
   {
@@ -53,24 +63,101 @@ const router = createBrowserRouter([
         element: <UI></UI>
       },
       {
-        path:"/services/qa-testing",
-        element:<QA></QA>
+        path: "/services/qa-testing",
+        element: <QA></QA>
       },
       {
-        path:"/services/ai-ml",
-        element:<Machine></Machine>
+        path: "/services/ai-ml",
+        element: <Machine></Machine>
       },
       {
-        path:"/services/digital",
+        path: "/services/digital",
         element: <Digital></Digital>
       },
       {
-        path:"/services/creative-design",
-        element:<Creative></Creative>
+        path: "/services/it",
+        element: <It></It>
+      },
+      {
+        path: "/services/creative-design",
+        element: <Creative></Creative>
+      },
+      {
+        path: "/expertise",
+        element: <Expertise></Expertise>,
+        
+      },
+      {
+        path: "/application-development",
+        element: <ExpertieseComponent></ExpertieseComponent>,
+        
+      },
+      {
+        path: "/digital-transformation",
+        element: <ExpertieseComponent></ExpertieseComponent>,
+        
+      },
+      {
+        path: "/business-analysis",
+        element: <ExpertieseComponent></ExpertieseComponent>,
+        
+      },
+      {
+        path: "/digital-product-design",
+        element: <ExpertieseComponent></ExpertieseComponent>,
+        
+      },
+      {
+        path: "/data-management",
+        element: <ExpertieseComponent></ExpertieseComponent>,
+        
+      },
+      {
+        path: "/iot",
+        element: <ExpertieseComponent></ExpertieseComponent>,
+        
+      },
+      {
+        path: "/devops",
+        element: <ExpertieseComponent></ExpertieseComponent>,
+        
+      },
+      {
+        path: "/it-support",
+        element: <ExpertieseComponent></ExpertieseComponent>,
+        
+      },
+      {
+        path: "/products",
+        element: <Products></Products>
+      },
+      {
+        path:"/manages",
+        element:<AllManagement></AllManagement>
+      },
+      {
+        path:"/estimates",
+        element: <Estimates></Estimates>
+      },
+      {
+        path:"/requests",
+        element: <Requests></Requests>
+      },
+      {
+        path: "/login-techbazar-rifat",
+        element: <LogIn></LogIn>
+      },
+      {
+        path: "/register-techbazar-rifat",
+        element: <Register></Register>
       },
       {
         path: "/expertise",
         element: <Expertise></Expertise>
+      },
+      {
+        path:"/settings",
+        element: <Settings></Settings>
       },
       {
         path: "/contact_us",
@@ -104,6 +191,8 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <AuthProviders>
+      <RouterProvider router={router} />
+    </AuthProviders>
   </StrictMode>,
 )

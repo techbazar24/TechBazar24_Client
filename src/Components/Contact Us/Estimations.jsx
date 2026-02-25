@@ -5,17 +5,25 @@ const Estimations = ({ object, id, onChange }) => {
     const [checkedItems, setCheckedItems] = useState([]);
 
     const handleCheckboxChange = (item) => {
-        setCheckedItems(prev => {
-            if (timeframe) {
-                // For timeframe, only allow one selection
-                return prev.includes(item) ? [] : [item];
-            } else {
-                // For other sections, allow multiple selections
-                return prev.includes(item) 
-                    ? prev.filter(i => i !== item)
-                    : [...prev, item];
-            }
-        });
+        if (timeframe) {
+            // For timeframe, toggle the single selection
+            setCheckedItems(prev => 
+                prev.some(checkedItem => checkedItem.time === item.time) 
+                    ? [] 
+                    : [item]
+            );
+        } else {
+            // For other sections, toggle the item in the array
+            setCheckedItems(prev => 
+                prev.some(checkedItem => checkedItem.name === item.name)
+                    ? prev.filter(i => i.name !== item.name)
+                    : [...prev, item]
+            );
+        }
+    };
+
+    const handleUncheckAll = () => {
+        setCheckedItems([]);
     };
 
     useEffect(() => {
@@ -26,8 +34,9 @@ const Estimations = ({ object, id, onChange }) => {
     return (
         <div>
             <div className='flex items-center gap-5'>
-                <span className='lg:py-3 lg:px-5 px-2 lg:text-2xl text-xl text-teal-700 bg-teal-200 border-2 rounded border-gray-800'>{id + 1}</span>
-                <p className='lg:text-2xl text-xl font-semibold text-teal-600 space-grotesk'>{title}</p>
+                <span className='lg:py-3 lg:px-5 px-2 lg:text-2xl text-xl text-[#0C9DCA] bg-[#c0e5f0] border-2 rounded border-[#585a66]'>{id + 1}</span>
+                <p className='lg:text-2xl text-xl font-semibold text-[#0C9DCA] space-grotesk'>{title}</p>
+                
             </div>
             <div className='grid lg:grid-cols-4 grid-cols-2 gap-y-10 my-10'>
                 {estimationfactors.map((item, index) => {
@@ -38,12 +47,12 @@ const Estimations = ({ object, id, onChange }) => {
                     return (
                         <div
                             key={index}
-                            className={`w-[150px] mx-auto h-[150px] flex flex-col justify-center items-center rounded bg-amber-50 dark:bg-teal-200 relative shadow-xl border-2 ${isChecked ? "border-green-300" : "border-gray-400"}`}
+                            className={`w-[150px] mx-auto h-[150px] flex flex-col justify-center items-center rounded bg-[#dde2f8] dark:bg-blue-200 relative shadow-xl border-2 ${isChecked ? "border-[#4758bc]" : "border-gray-400"}`}
                         >
                             <button
                                 type="button"
                                 onClick={() => handleCheckboxChange(item)}
-                                className={`w-6 h-6 border-2 shadow-md absolute -top-2 -right-2 rounded-full flex items-center justify-center ${isChecked ? 'border-green-700 bg-green-100' : 'border-none bg-gray-200'}`}
+                                className={`w-6 h-6 border-2 shadow-md absolute -top-2 -right-2 rounded-full flex items-center justify-center ${isChecked ? 'border-[#4758bc] bg-[#e5e9ff]' : 'border-none bg-gray-200'}`}
                                 aria-label={`Toggle ${item.name || item.time}`}
                             >
                                 {isChecked && (
@@ -54,13 +63,13 @@ const Estimations = ({ object, id, onChange }) => {
                             </button>
                             {timeframe ? (
                                 <>
-                                    <p className='text-[22px] text-gray-500 font-semibold '>{item.status}</p>
-                                    <p className='text-xl text-red-500 font-semibold text-center'>{item.time}</p>
+                                    <p className='text-[22px] text-[#0C9DCA] font-semibold '>{item.status}</p>
+                                    <p className='text-xl text-red-400 font-semibold text-center'>{item.time}</p>
                                 </>
                             ) : (
                                 <>
                                     <img className='w-[35%]' src={item.image} alt={item.name} />
-                                    <p className='text-xl text-gray-600 font-semibold text-center'>{item.name}</p>
+                                    <p className='text-xl text-[#0C9DCA] font-semibold text-center'>{item.name}</p>
                                 </>
                             )}
                         </div>

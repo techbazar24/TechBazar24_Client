@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef } from 'react';
 import CalendarComponent from './CalendarComponent';
 import TimeSlotSelector from './TimeSlotSelector';
 import Info from './Info';
@@ -9,9 +9,8 @@ import WhatHappensNext from './WhatHappensNext';
 const RequestSchedule = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const sliderRef = useRef(null);
-  const [isAnimating, setIsAnimating] = useState(false);
 
-  // State for all form data except date (which Calendar manages)
+  // State for all form data
   const [formData, setFormData] = useState({
     selectedTime: null,
     name: '',
@@ -25,8 +24,16 @@ const RequestSchedule = () => {
   const calendarRef = useRef();
 
   const slides = [
-    { component: <CalendarComponent ref={calendarRef} />, icon: <FaCalendarAlt /> },
-    { component: <TimeSlotSelector selectedTime={formData.selectedTime} onTimeSelect={handleTimeSelect} />, icon: <FaClock /> },
+    {
+      component: <CalendarComponent ref={calendarRef} />,
+      icon: <FaCalendarAlt />,
+      validate: () => calendarRef.current?.getSelectedDate() !== undefined
+    },
+    {
+      component: <TimeSlotSelector selectedTime={formData.selectedTime} onTimeSelect={handleTimeSelect} />,
+      icon: <FaClock />,
+      validate: () => formData.selectedTime !== null
+    },
     {
       component: <Info
         onNameChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -34,7 +41,8 @@ const RequestSchedule = () => {
         onBudgetChange={(e) => setFormData({ ...formData, budget: e.target.value })}
         onDescriptionChange={(e) => setFormData({ ...formData, description: e.target.value })}
       />,
-      icon: <FaInfoCircle />
+      icon: <FaInfoCircle />,
+      validate: () => formData.name.trim() !== '' && formData.number.trim() !== ''
     }
   ];
 
@@ -49,115 +57,122 @@ const RequestSchedule = () => {
   }
 
   const goToSlide = (index) => {
-    if (isAnimating || index === currentSlide) return;
-    setIsAnimating(true);
+    if (index === currentSlide) return;
     setCurrentSlide(index);
-    setTimeout(() => setIsAnimating(false), 500);
   };
 
-  const handleSubmit = () => {
-    // Get the current selected date from Calendar component
-    const selectedDate = calendarRef.current?.getSelectedDate() || new Date();
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-    const submissionData = {
-      ...formData,
-      selectedDate
-    };
+  const handleSubmit = async () => {
+    if (isSubmitting) return; // Prevent multiple submissions
 
-    console.log("Form Submission Data:", submissionData);
-    alert('Form submitted! Check console for data.');
+    // Validate service first
+    if (!formData.service) {
+      alert('Please select a service first');
+      return;
+    }
+
+    // Validate all slides in order
+    for (let i = 0; i < slides.length; i++) {
+      if (!slides[i].validate()) {
+        goToSlide(i);
+        alert(`Please complete all required fields in step ${i + 1}`);
+        return;
+      }
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      // Prepare the data for submission
+      const selectedDate = calendarRef.current?.getSelectedDate();
+
+      const submissionData = {
+        service: formData.service.name,
+        date: selectedDate.toISOString().split('T')[0], // YYYY-MM-DD format
+        time: formData.selectedTime,
+        clientInfo: {
+          name: formData.name,
+          phone: formData.number,
+        },
+        budget: formData.budget,
+        description: formData.description,
+        createdAt: new Date().toISOString()
+      };
+
+      const response = await fetch('https://techbazar24-server.vercel.app/requestSchedule', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(submissionData),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Server responded with status ${response.status}`);
+      }
+
+      const result = await response.json();
+      console.log('Submission successful:', result);
+
+      // Show success message
+      alert('Your request has been submitted successfully!');
+
+      // Reset form
+      resetForm();
+
+    } catch (error) {
+      console.error('Submission error:', error);
+      alert(`Failed to submit: ${error.message}`);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
-  // Handle wheel/touch events for swipe navigation
-  useEffect(() => {
-    const slider = sliderRef.current;
-    if (!slider) return;
-
-    let startY = 0;
-    let isSwiping = false;
-
-    const handleWheel = (e) => {
-      if (isAnimating) return;
-
-      if (e.deltaY > 0) {
-        // Scroll down - move to next slide
-        goToSlide(Math.min(currentSlide + 1, slides.length - 1));
-      } else {
-        // Scroll up - move to previous slide
-        goToSlide(Math.max(currentSlide - 1, 0));
-      }
-    };
-
-    const handleTouchStart = (e) => {
-      startY = e.touches[0].clientY;
-      isSwiping = true;
-    };
-
-    const handleTouchMove = (e) => {
-      if (!isSwiping || isAnimating) return;
-      const y = e.touches[0].clientY;
-      const diff = startY - y;
-
-      // Only prevent default if vertical swipe
-      if (Math.abs(diff) > 10) {
-        e.preventDefault();
-      }
-    };
-
-    const handleTouchEnd = (e) => {
-      if (!isSwiping || isAnimating) return;
-      const endY = e.changedTouches[0].clientY;
-      const diff = startY - endY;
-
-      if (diff > 50) {
-        // Swipe up - next slide
-        goToSlide(Math.min(currentSlide + 1, slides.length - 1));
-      } else if (diff < -50) {
-        // Swipe down - previous slide
-        goToSlide(Math.max(currentSlide - 1, 0));
-      }
-
-      isSwiping = false;
-    };
-
-    slider.addEventListener('wheel', handleWheel);
-    slider.addEventListener('touchstart', handleTouchStart, { passive: false });
-    slider.addEventListener('touchmove', handleTouchMove, { passive: false });
-    slider.addEventListener('touchend', handleTouchEnd);
-
-    return () => {
-      slider.removeEventListener('wheel', handleWheel);
-      slider.removeEventListener('touchstart', handleTouchStart);
-      slider.removeEventListener('touchmove', handleTouchMove);
-      slider.removeEventListener('touchend', handleTouchEnd);
-    };
-  }, [currentSlide, isAnimating]);
+  const resetForm = () => {
+    setFormData({
+      selectedTime: null,
+      name: '',
+      number: '',
+      budget: '',
+      description: '',
+      service: null
+    });
+    setCurrentSlide(0);
+    // If your CalendarComponent has a reset method:
+    if (calendarRef.current?.resetDate) {
+      calendarRef.current.resetDate();
+    }
+  };
 
   return (
-    <div className='bg-teal-50 dark:bg-teal-50/0'>
-      <div className='relative h-[155px] flex lg:justify-start justify-center items-center mt-5 lg:ml-10'>
-        <p className='font-extrabold uppercase text-teal-200 dark:text-teal-600 lg:text-[100px] text-[70px] h-[100px] lg:top-0 top-[20px] lg:left-0 absolute m-0'>
+    <div className='bg-blue-50 dark:bg-blue-50/0'>
+      <div className='relative h-[155px] flex lg:justify-start justify-center items-center lg:ml-10'>
+        <p className='font-extrabold uppercase text-[#DDDDDD] dark:text-blue-600 lg:text-[100px] text-[70px] h-[100px] lg:top-0 top-[20px] lg:left-0 absolute m-0'>
           Lets Talk!</p>
-        <h2 className='font-extrabold text-teal-700 dark:text-teal-200 lg:text-6xl text-4xl absolute lg:pl-8 lg:tracking-normal tracking-wider'>
+        <h2 className='font-extrabold text-[#0C9DCA] dark:text-blue-200 lg:text-6xl text-4xl absolute lg:pl-8 lg:tracking-normal tracking-wider'>
           Lets Talk!</h2>
       </div>
       <div className='grid lg:grid-cols-2 grid-cols-1'>
         <div className='flex justify-center items-center'>
-          <ServiceSelector onServiceSelect={handleServiceSelect}></ServiceSelector>
+          <ServiceSelector
+            onServiceSelect={handleServiceSelect}
+            selectedService={formData.service} // Pass the current selection
+          />
         </div>
         <div className="relative h-screen w-fit overflow-y-hidden overflow-x-clip">
           {/* Navigation Dots */}
-          <div className="absolute right-1 top-1/2 transform -translate-y-1/2 bg-teal-400 rounded-full shadow-black shadow-md z-20 flex flex-col items-center gap-4">
+          <div className="absolute right-1 top-1/2 transform -translate-y-1/2 bg-gradient-to-br from-[#0C9DCA] to-[#0b799a] rounded-full shadow-black shadow-md z-20 flex flex-col items-center gap-4">
             {slides.map((slide, index) => (
               <button
                 key={index}
                 onClick={() => goToSlide(index)}
-                className={`p-2 rounded-full transition-all ${currentSlide === index ? 'text-teal-700 scale-125' : 'text-white hover:text-gray-600'}`}
+                className={`p-2 rounded-full transition-all ${currentSlide === index ? ' scale-125 text-white ' : 'text-[#ade6ff]'}`}
                 aria-label={`Go to slide ${index + 1}`}
               >
                 {React.cloneElement(slide.icon, {
                   size: 20,
-                  className: currentSlide === index ? 'opacity-100' : 'opacity-70'
+                  className: currentSlide === index ? 'opacity-100 ' : 'opacity-70'
                 })}
               </button>
             ))}
@@ -183,16 +198,17 @@ const RequestSchedule = () => {
           <div className="absolute bottom-10 right-10">
             <button
               onClick={handleSubmit}
-              className="bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 px-6 rounded-full shadow-lg transition-all"
+              disabled={isSubmitting}
+              className={`bg-[#0C9DCA] hover:bg-[#34d0ff] text-white font-bold py-3 px-6 rounded-full shadow-lg transition-all ${isSubmitting ? 'opacity-50 cursor-not-allowed' : ''
+                }`}
             >
-              Submit Request
+              {isSubmitting ? 'Submitting...' : 'Submit Request'}
             </button>
           </div>
         </div>
       </div>
 
       <WhatHappensNext></WhatHappensNext>
-
     </div>
   );
 };

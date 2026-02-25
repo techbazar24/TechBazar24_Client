@@ -35,7 +35,7 @@ const ContactUs = () => {
             <div className="w-full min-h-screen flex items-center lg:justify-start justify-center lg:px-32 px-5 lg:py-0 py-5" style={backgroundStyle}>
                 <div className="w-[100%] p-8 space-y-10 rounded-lg flex lg:flex-row flex-col-reverse shadow-xl lg:h-[70vh] bg-sky-800 bg-opacity-20 backdrop-blur-sm">
                     <div className='lg:w-[60%] space-y-10'>
-                        <h2 className="text-5xl mt-[10%] stroke-white font-bold drop-shadow-[10px] bg-gradient-to-b from-blue-600 to-teal-500 text-transparent bg-clip-text">
+                        <h2 className="text-5xl mt-[10%] stroke-white font-bold drop-shadow-[10px] bg-[#0C9DCA] text-transparent bg-clip-text">
                             Contact Us
                         </h2>
                         <p className="lg:w-[70%] text-xl mt-4 text-white space-grotesk">
@@ -44,10 +44,10 @@ const ContactUs = () => {
                         <div className='flex lg:flex-row flex-col justify-start gap-5 mt-5'>
                             <button
                                 onClick={() => handleTabChange('estimate')}
-                                className='relative overflow-hidden bg-teal-900/60 shadow-md text-white px-5 py-2 rounded-md transition-all duration-500 group'
+                                className='relative overflow-hidden bg-blue-900/60 shadow-md text-white px-5 py-2 rounded-md transition-all duration-500 group'
                             >
-                                <span className='absolute inset-0 bg-gradient-to-br from-teal-900/60 to-teal-300/60 opacity-100 group-hover:opacity-0 transition-opacity duration-500' />
-                                <span className='absolute inset-0 bg-gradient-to-br from-teal-300/60 to-teal-900/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500' />
+                                <span className='absolute inset-0 bg-gradient-to-br from-teal-900/60 to-blue-300/60 opacity-100 group-hover:opacity-0 transition-opacity duration-500' />
+                                <span className='absolute inset-0 bg-gradient-to-br from-teal-300/60 to-blue-900/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500' />
                                 <span className='relative z-10 text-xl'>
                                     {activeTab === 'estimate' ? 'Say Hello' : 'Estimate Project'}
                                 </span>
@@ -55,10 +55,10 @@ const ContactUs = () => {
 
                             <button
                                 onClick={() => handleTabChange('schedule')}
-                                className='relative overflow-hidden bg-teal-900/60 shadow-md text-white px-5 py-2 rounded-md transition-all duration-500 group'
+                                className='relative overflow-hidden bg-blue-900/60 shadow-md text-white px-5 py-2 rounded-md transition-all duration-500 group'
                             >
-                                <span className='absolute inset-0 bg-gradient-to-br from-teal-900/60 to-teal-300/60 opacity-100 group-hover:opacity-0 transition-opacity duration-500' />
-                                <span className='absolute inset-0 bg-gradient-to-br from-teal-300/60 to-teal-900/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500' />
+                                <span className='absolute inset-0 bg-gradient-to-br from-teal-900/60 to-blue-300/60 opacity-100 group-hover:opacity-0 transition-opacity duration-500' />
+                                <span className='absolute inset-0 bg-gradient-to-br from-teal-300/60 to-blue-900/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500' />
                                 <span className='relative z-10 text-xl'>
                                     {activeTab === 'schedule' ? 'Say Hello' : 'Request Schedule'}
                                 </span>

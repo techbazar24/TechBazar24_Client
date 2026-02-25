@@ -40,7 +40,7 @@ const Calendar = forwardRef((props, ref) => {
       <div className="flex justify-between items-center mb-4">
         <button 
           onClick={prevMonth}
-          className="p-2 rounded-full text-teal-300 hover:text-teal-700 hover:bg-teal-300 transition-colors"
+          className="p-2 rounded-full text-blue-300 hover:text-blue-700 hover:bg-blue-300 transition-colors"
         >
           &lt;
         </button>
@@ -49,7 +49,7 @@ const Calendar = forwardRef((props, ref) => {
         </h2>
         <button 
           onClick={nextMonth}
-          className="p-2 rounded-full text-teal-300 hover:text-teal-700 hover:bg-teal-300 transition-colors"
+          className="p-2 rounded-full text-blue-300 hover:text-blue-700 hover:bg-blue-300 transition-colors"
         >
           &gt;
         </button>
@@ -62,7 +62,7 @@ const Calendar = forwardRef((props, ref) => {
     return (
       <div className="grid grid-cols-7 gap-1 mb-2">
         {days.map((day) => (
-          <div key={day} className="text-center font-medium py-2">
+          <div key={day} className="text-center text-white font-medium py-2">
             {day}
           </div>
         ))}
@@ -100,8 +100,8 @@ const Calendar = forwardRef((props, ref) => {
                 h-10 flex items-center justify-center
                 ${isSelected ? 'rounded-full bg-white text-black' : ''}
                 ${isCurrentDay && !isSelected ? 'border-2 border-white' : ''}
-                ${isDisabled ? 'text-gray-300 cursor-not-allowed' : 'cursor-pointer hover:text-teal-800 hover:bg-teal-400'}
-                ${!isSameMonth(day, currentMonth) ? 'text-teal-400' : ''}
+                ${isDisabled ? 'text-gray-300 cursor-not-allowed' : 'cursor-pointer hover:text-blue-800 hover:bg-blue-400'}
+                ${!isSameMonth(day, currentMonth) ? 'text-blue-400' : ''}
                 transition-colors
               `}
             >
@@ -114,7 +114,7 @@ const Calendar = forwardRef((props, ref) => {
   };
 
   return (
-    <div className="bg-teal-700 text-teal-300 p-4 rounded-lg shadow-lg">
+    <div className="bg-gradient-to-br from-[#0C9DCA] to-[#0b799a] text-white p-4 rounded-lg shadow-lg">
       {renderHeader()}
       {renderDays()}
       {renderCells()}

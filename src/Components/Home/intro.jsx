@@ -102,7 +102,7 @@ const Intro = () => {
     }, []);
 
     return (
-        <div className='lg:px-10 px-5 my-12 mb-[550px] lg:mb-0 '>
+        <div className='lg:px-10 px-5  mb-[550px] lg:mb-0 '>
             {/* Header Section */}
             <div className='relative h-[60px] sm:h-[80px] md:h-[120px] flex justify-start items-center ml-4 sm:ml-6 mb-4 sm:mb-8 md:mb-8'>
                 <p className='font-extrabold text-[#DDDDDD] dark:text-gray-800 text-[32px] sm:text-[40px] md:text-[50px] lg:text-[80px] h-[32px] sm:h-[40px] md:h-[50px] lg:h-[80px] absolute top-0 left-0'>
@@ -112,13 +112,13 @@ const Intro = () => {
                     Who we are
                 </h2>
             </div>
-            <div className='flex lg:flex-row flex-col relative justify-between items-center mt-0 pt-0 ' style={{ position: 'relative', width: '100%', height: '100vh' }}>
+            <div className='flex lg:flex-row flex-col relative justify-between items-center mt-0 pt-0 ' style={{ position: 'relative', width: '100%',  }}>
                 <div className='lg:w-[60%] w-full' >
 
                     <div>
                         <h3
                             ref={headingRef}
-                            className='text-4xl lg:w-[60%] w-[90%]'>We specialize <br />
+                            className='text-6xl  w-[90%]'>We specialize <br />
                             in digital transformation</h3>
                         <div
                             ref={divRef}
@@ -140,7 +140,7 @@ const Intro = () => {
                     </div>
                 </div>
                 <div className='flex relative justify-center lg: w-[90%] lg:w-[40%] dark:text-white'>
-                    <div className='relative w-[100%] h-[600px]'>
+                    <div className='relative w-[100%] h-[550px]'>
                         <svg
                             className='stroke-black dark:stroke-white'
                             ref={svg1Ref}
